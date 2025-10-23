@@ -1,0 +1,1360 @@
+# =============================================================================
+#     Complete System Configuration (v3) - With Filename Regex
+#     Contains pipelines for Q2, TOM, and BIC SharePoint processes.
+#     Updated with explicit table mappings to replace dynamic naming.
+#     Glob patterns have been corrected to match file naming conventions.
+#     ADDED: filename_regex to extract date from filenames into 'file_date'.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+#     Pipeline 1: Q2 Data Ingestion
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "Q2_Pipeline"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = "\\\\sv-file.nbtc.local\\Shared\\Q2\\EVE Extracts"
+errors_dir = "\\\\sv-file.nbtc.local\\Shared\\Q2\\EVE Extracts\\UploadErrors"
+# Glob is now more generic as specific patterns are handled in mappings
+glob_filter = "*.txt"
+
+[pipeline.destination]
+type = "Mssql"
+server = "sv-sbits-sql.nbtc.local"
+database = "Q2"
+# ACTION REQUIRED: Credentials must be supplied.
+login = "$DB_USER"
+password = "$DB_PASSWORD"
+default_has_header = true # ASSUMPTION: Assuming files have headers. Please verify.
+# A default table is good practice for files that don't match any mapping
+default_table = "DefaultQ2Unmapped"
+
+# --- Q2 Table Mappings ---
+# NOTE: Each file type is explicitly mapped to its destination table.
+# CORRECTED: The glob pattern now looks for the table name anywhere before the extension.
+# Example: Matches '..._UserAdmin.20250805.061705.txt'
+
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedUserEnrollment*.txt"
+table_name = "GettingStartedUserEnrollment"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedConfiguration*.txt"
+table_name = "GettingStartedConfiguration"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_TemplateAccess*.txt"
+table_name = "TemplateAccess"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedUserActivity*.txt"
+table_name = "GettingStartedUserActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_DeliveredSecurityAlert*.txt"
+table_name = "DeliveredSecurityAlert"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_DisclaimerAcceptance*.txt"
+table_name = "DisclaimerAcceptance"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_PhoneNumber*.txt"
+table_name = "PhoneNumber"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_ProductIDs*.txt"
+table_name = "ProductIDs"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_Recipient*.txt"
+table_name = "Recipient"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_RecipientAccount*.txt"
+table_name = "RecipientAccount"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserData*.txt"
+table_name = "UserData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_RecipientFI*.txt"
+table_name = "RecipientFI"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_RecurringTransactionDetails*.txt"
+table_name = "RecurringTransactionDetails"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAccountData*.txt"
+table_name = "UserAccountData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_Subsidiary*.txt"
+table_name = "Subsidiary"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_AuditLog*.txt"
+table_name = "AuditLog"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_TemplatePayments*.txt"
+table_name = "TemplatePayments"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_Templates*.txt"
+table_name = "Templates"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAccountNickname*.txt"
+table_name = "UserAccountNickname"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAdmin*.txt"
+table_name = "UserAdmin"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserDataPII*.txt"
+table_name = "UserDataPII"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserEnabledAlerts*.txt"
+table_name = "UserEnabledAlerts"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserLevelGTEntitlements*.txt"
+table_name = "UserLevelGTEntitlements"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserLogon*.txt"
+table_name = "UserLogon"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserThemes*.txt"
+table_name = "UserThemes"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_EStatementData*.txt"
+table_name = "EStatementData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_AccountNotification*.txt"
+table_name = "AccountNotification"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_AuditScore*.txt"
+table_name = "AuditScore"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_AuthorizingGTDevice*.txt"
+table_name = "AuthorizingGTDevice"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_ClosedAccountData*.txt"
+table_name = "ClosedAccountData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerEnabledTreasuryFeatures*.txt"
+table_name = "CustomerEnabledTreasuryFeatures"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_GeneratedACHActivity*.txt"
+table_name = "GeneratedACHActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerLevelGTEntitlements*.txt"
+table_name = "CustomerLevelGTEntitlements"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerPIIData*.txt"
+table_name = "CustomerPIIData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_LogonActivity*.txt"
+table_name = "LogonActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_DirectConnectLogin*.txt"
+table_name = "DirectConnectLogin"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_LogonAuthenticationDetail*.txt"
+table_name = "LogonAuthenticationDetail"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UserEnrollment*.txt"
+table_name = "UserEnrollment"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMHostAccountDataElements*.txt"
+table_name = "PFMHostAccountDataElements"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_DomesticWireActivity*.txt"
+table_name = "DomesticWireActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_RemoteDepositActivity*.txt"
+table_name = "RemoteDepositActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_UnProcessedTransactions*.txt"
+table_name = "UnProcessedTransactions"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMHostTransactionHistory*.txt"
+table_name = "PFMHostTransactionHistory"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_ThirdPartyData*.txt"
+table_name = "ThirdPartyData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_GoalsData*.txt"
+table_name = "GoalsData"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMTransactionClassifications*.txt"
+table_name = "PFMTransactionClassifications"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_NotificationContactDetail*.txt"
+table_name = "NotificationContactDetail"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_GeneratedTransactionActivity*.txt"
+table_name = "GeneratedTransactionActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_logon123*.txt"
+table_name = "logon123"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*___userlevelgtenti*.txt"
+table_name = "__userlevelgtenti"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_DirectConnectTransactions*.txt"
+table_name = "DirectConnectTransactions"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerGTLimits*.txt"
+table_name = "CustomerGTLimits"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+[[pipeline.destination.table_mappings]]
+glob = "*_InternationalWireActivity*.txt"
+table_name = "InternationalWireActivity"
+delimiter = "||"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*\\.(\\d{8})\\..*\\.(?:txt|csv)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+# -----------------------------------------------------------------------------
+#     Pipeline 2: TOM Data Ingestion
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "TOM_Pipeline"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = "\\\\sv-file.nbtc.local\\Department\\EnterpriseDataMgt\\Data\\TOM\\UploadMePlease"
+errors_dir = "\\\\sv-file.nbtc.local\\Department\\EnterpriseDataMgt\\Data\\TOM\\UploadMePlease\\UploadErrors"
+glob_filter = "*_Report*_*.csv"
+
+[pipeline.destination]
+type = "Mssql"
+server = "sv-sbits-sql.nbtc.local"
+database = "TOM"
+# ACTION REQUIRED: Credentials must be supplied.
+login = "$DB_USER"
+password = "$DB_PASSWORD"
+default_has_header = true # ASSUMPTION: Assuming files have headers. Please verify.
+default_table = "DefaultTomUnmapped"
+
+# --- TOM Table Mappings ---
+# NOTE: Mappings have been updated to cover all known TOM tables.
+# Regex is corrected to find the date at the end of the filename.
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Collateral Daily*_Report*_*.csv"
+table_name = "SnlCollateralDailyStep2" # FIXED: Corrected table name
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Bonds Daily_Report*_*.csv"
+table_name = "SnlBondsDaily"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL GL Daily Transactions_Report*_*.csv"
+table_name = "SnlDailyGlTransactions"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Daily GL Transactions_Report*_*.csv"
+table_name = "SnlDailyGlTransactions"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Loan Daily Balances_Report*_*.csv"
+table_name = "SnlDailyLoanBalances"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Daily Loan Balances_Report*_*.csv"
+table_name = "SnlDailyLoanBalances"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL CD Daily Transactions_Report*_*.csv"
+table_name = "SnlCdDailyTransactions"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Loan Daily Transactions_Report*_*.csv"
+table_name = "SnlLoanDailyTransactions"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Customer Daily File_Report*_*.csv"
+table_name = "SnlCustomerDailyFile"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL ICS Deposits Daily_Report*_*.csv"
+table_name = "SnlIcsDepositsDaily"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Bought Participations Daily_Report*_*.csv"
+table_name = "SnlBoughtParticipationsDaily"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL CDARS Daily_Report*_*.csv"
+table_name = "SnlCdarsDaily"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Commitments Daily_Report*_*.csv"
+table_name = "SnlCommitmentsDaily"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Deposit Daily Transactions_Report*_*.csv"
+table_name = "SnlDepositDailyTransactions"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL GL Daily Balances_Report*_*.csv"
+table_name = "SnlGlDailyBalances"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+# --- ADDED: Mappings for previously missing tables ---
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Daily CD Balances_Report*_*.csv" # NOTE: Inferred glob pattern
+table_name = "SnlDailyCdBalances"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Daily Deposit Balances_Report*_*.csv" # NOTE: Inferred glob pattern
+table_name = "SnlDailyDepositBalances"
+delimiter = "|"
+has_header = true
+[pipeline.destination.table_mappings.filename_regex]
+regex = ".*_(\\d{8})\\.(?:csv|txt)"
+columns = ["file_date"]
+[pipeline.destination.table_mappings.as_of_column]
+name = "upload_date"
+format = "datetime"
+
+# -----------------------------------------------------------------------------
+#     Pipeline 3: BIC SharePoint Upload
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "BIC_SharePoint_Uploader"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = "\\\\sv-file.nbtc.local\\Department\\EnterpriseDataMgt\\Data\\Bic Output"
+errors_dir = "\\\\sv-file.nbtc.local\\Department\\EnterpriseDataMgt\\Data\\Bic Output\\UploadErrors"
+glob_filter = "*.*" # ASSUMPTION: Uploading all files
+
+[pipeline.destination]
+type = "SharePoint"
+# ACTION REQUIRED: Modern authentication credentials must be generated and supplied.
+tenant_id = "$SHAREPOINT_TENANT_ID"
+client_id = "$SHAREPOINT_CLIENT_ID"
+client_secret = "$SHAREPOINT_CLIENT_SECRET"
+
+# ACTION REQUIRED: The Drive ID for the 'BIC Library' must be retrieved from SharePoint.
+drive_id = "$SHAREPOINT_DRIVE_ID"
+
+target_folder = "root:"
+[pipeline.destination.metadata_rules]
+contains = "acct w cost center"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "annual renewal rpt (ach, mer, loc)"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "as loan extract file"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "as tbr data combo - acct num operational"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "bank statistics concentration balances"
+fields = { Category = "Bank Data", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "bod bi bic"
+fields = { Category = "PowerBI Files", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "borrowers experiencing financial difficulty"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "cd retention monthly"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "chrg resi fasb91 fees"
+fields = { Category = "Fees", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "cml closed hmda"
+fields = { Category = "Power BI File", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "community development loans daily"
+fields = { Category = "Power BI File", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "customer codes for householding (464s)"
+fields = { Category = "Coding", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "dashboard nls - loan fees"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "delinquent loans monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "delinquent summary"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "deposit balance sheet recon file"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "deposit products by tier"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "deposit rate exceptions"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "deposits by hoh or primary customer"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "dunkin loan data - all customer"
+fields = { Category = "Dunkin", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "expired loc hist loan file"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "fdic audit - other bank director and officer loans"
+fields = { Category = "Audit", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "fdic audit - vendor loans"
+fields = { Category = "Audit", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "fhlb 1-4 family file"
+fields = { Category = "FHLB", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "gl mom and yoy"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "gl transactions"
+fields = { Category = "PowerBI Files", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "interest report - state locations without collater"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "loc renewals"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "margin and index"
+fields = { Category = "Power BI Files", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "mods for financial difficulty- weekly"
+fields = { Category = "Loans", Frequency = "Weekly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "monthly gl balance sheet"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "mtd exit and partial releases"
+fields = { Category = "Fees", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "npls"
+fields = { Category = "Loans", Frequency = "Weekly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "potential delinquencies"
+fields = { Category = "Bank Data", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "reg o loans"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "restaurant loans monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg - dashboard - new loan report weekly"
+fields = { Category = "Loans", Frequency = "Weekly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg 4013 loan tracking monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg all customer deposit"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg all customer loan"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bd exceptions - monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod delinquency report"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod exceptions"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod negative escrow"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod new loan report"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod npls"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bod watchlist"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bridgeen - hvcre report"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg bridgeen- monthly negative escrow"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg cd rate exceptions"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg cf - note ledger by call code"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg comm port - monthly data"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg comm port - tb dunkin data"
+fields = { Category = "Dunkin", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg conc calc data report"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg construction and land loans"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg dashboard - commercial new loan report"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg dashboard - mtd new loan origination fees"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg dashboard - ytd new loan origination fees"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg dd maturity"
+fields = { Category = "Dunkin", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg deferred active loans"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg deposits by household"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg exceptions - daily"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg exceptions deposit war file"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg exit fees report"
+fields = { Category = "Deposits", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg fhlb cre format upload"
+fields = { Category = "Fees", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg fhlb cre format upload"
+fields = { Category = "FHLB", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg fhlb pledged loans"
+fields = { Category = "FHLB", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg fi director loans"
+fields = { Category = "FHLB", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg franchise concentrations"
+fields = { Category = "Franchise", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg hospitality - dashboard"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg interest location report - interest paid mtd"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg interest location report - state locations"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg loan extract file"
+fields = { Category = "Extract", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg loans - repaid loans in month"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg main street loans monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg new loan report by officer"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg non-performing loans by call code"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg note type balances - daily"
+fields = { Category = "Loans", Frequency = "Daily", Status = "", Classification = "Internal Use", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg note type balances - monthly"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Internal Use", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg pipeline - quick dd_hm lookup"
+fields = { Category = "Dunkin", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg recourse - current - unpaid notes"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg rolling lates report"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg tb data - cash flow"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg tb data all cust n doc id"
+fields = { Category = "Customers", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg top borrower data - combo"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg top borrower data - combo - vintage"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg vendor loans"
+fields = { Category = "Vendor", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg watchlist"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "rg watchlist"
+fields = { Category = "Loans", Frequency = "Weekly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "sb cra daily"
+fields = { Category = "Power BI File", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "sba form 1502"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "sk fees breakdown by lending team"
+fields = { Category = "Fees", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl bonds daily"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl bought participations daily"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl cd daily transactions"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl cdars daily"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl collateral daily step 2"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl commitments daily"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl customer daily file"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl daily cd balances"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl daily deposit balances"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl daily gl transactions"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl daily loan balances"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl deposit daily transactions"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl gl daily balances"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl ics deposits daily"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "snl loan daily transactions"
+fields = { Category = "TOM", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[pipeline.destination.metadata_rules]
+contains = "tb data monthly data"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "top borrower - combo daily"
+fields = { Category = "Loans", Frequency = "Weekly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "top borrower combo - all customers"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+[pipeline.destination.metadata_rules]
+contains = "upload w838 numbers"
+fields = { Category = "Bank Data", Frequency = "Daily", Status = "", Classification = "Restricted", ReportPurpose = "Reporting" }
+
+# --- Emily Power BI files ---
+
+[[pipeline.destination.metadata_rules]]
+contains = "note account dimension"
+fields = { Category = "Loans", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "note to all customer"
+fields = { Category = "Loans", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "cmmt to all customer"
+fields = { Category = "Loans", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "cmmt account dimension"
+fields = { Category = "Loans", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "note officer dimension"
+fields = { Category = "Loans", Frequency = "Daily", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "note category code dimension"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "note accural status code dimension"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "note paid indicator dimension"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }
+
+[[pipeline.destination.metadata_rules]]
+contains = "index rate dimension"
+fields = { Category = "Loans", Frequency = "Monthly", Status = "Current", Classification = "Restricted", ReportPurpose = "Feeder"  }

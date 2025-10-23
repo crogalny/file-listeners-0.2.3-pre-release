@@ -1,0 +1,4 @@
+CustomerID,FirstName,LastName,Email
+101,John,Smith,john.smith@example.com
+102,Jane,Doe,jane.doe@example.com
+103,Peter,Jones,peter.jones@example.com

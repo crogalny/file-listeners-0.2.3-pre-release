@@ -1,0 +1,40 @@
+# config.toml
+
+[[pipeline]]
+name = "MSSQL_Ingestion"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = "//sv-file.nbtc.local/Department/EnterpriseDataMgt/Team/Clayton Schmidter/TestDirectory/mssql_listener/input"
+errors_dir = "//sv-file.nbtc.local/Department/EnterpriseDataMgt/Team/Clayton Schmidter/TestDirectory/mssql_listener/errors"
+# You could add a glob_filter here, but we will let the destination handle routing
+# glob_filter = "*.csv" 
+
+[pipeline.destination]
+type = "Mssql"
+server = "$DB_HOST"
+database = "TestDatabase"
+login = "$DB_USER"
+password = "$DB_PASS"
+default_table = "UncategorizedData"
+
+table_mappings = [
+    # Test Case 1: Standard Import
+    { glob = "customers.csv", table_name = "Customers", has_header = true },
+
+    # Test Case 2: Mismatched Column Order
+    { glob = "orders.csv", table_name = "Orders", has_header = true },
+
+    # Test Case 3: Extra Columns in CSV
+    { glob = "products.csv", table_name = "Products", has_header = true },
+
+    # Test Case 4: Missing Required Column (Error Test)
+    { glob = "employees_incomplete.csv", table_name = "Employees", has_header = true },
+
+    # Test Case 5: Empty File
+    { glob = "inventory_updates.csv", table_name = "Inventory", has_header = true },
+    
+    # Test Case 6: Auto-incrementing Identity Column
+    { glob = "app_logs.csv", table_name = "AppLogs", has_header = true },
+]

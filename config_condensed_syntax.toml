@@ -1,0 +1,544 @@
+# =============================================================================
+#     Complete System Configuration (v3) - With Filename Regex
+#     Contains pipelines for Q2, TOM, and BIC SharePoint processes.
+#     Updated with explicit table mappings to replace dynamic naming.
+#     Glob patterns have been corrected to match file naming conventions.
+#     ADDED: filename_regex to extract date from filenames into 'file_date'.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+#     Pipeline 1: Q2 Data Ingestion
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "Q2_Pipeline"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = '\\sv-file.nbtc.local\Shared\Q2\EVE Extracts'
+errors_dir = '\\sv-file.nbtc.local\Shared\Q2\EVE Extracts\UploadErrors'
+# Glob is now more generic as specific patterns are handled in mappings
+glob_filter = "*.txt"
+
+[pipeline.destination]
+type = "Mssql"
+server = "sv-sbits-sql.nbtc.local"
+database = "Q2"
+# ACTION REQUIRED: Credentials must be supplied.
+login = "$DB_USER"
+password = "$DB_PASSWORD"
+default_has_header = true # ASSUMPTION: Assuming files have headers. Please verify.
+# A default table is good practice for files that don't match any mapping
+default_table = "DefaultQ2Unmapped"
+
+# --- Q2 Table Mappings ---
+# NOTE: Each file type is explicitly mapped to its destination table.
+# CORRECTED: The glob pattern now looks for the table name anywhere before the extension.
+# Example: Matches '..._UserAdmin.20250805.061705.txt'
+
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedUserEnrollment*.txt"
+table_name = "GettingStartedUserEnrollment"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedConfiguration*.txt"
+table_name = "GettingStartedConfiguration"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_TemplateAccess*.txt"
+table_name = "TemplateAccess"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_GettingStartedUserActivity*.txt"
+table_name = "GettingStartedUserActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_DeliveredSecurityAlert*.txt"
+table_name = "DeliveredSecurityAlert"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_DisclaimerAcceptance*.txt"
+table_name = "DisclaimerAcceptance"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_PhoneNumber*.txt"
+table_name = "PhoneNumber"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_ProductIDs*.txt"
+table_name = "ProductIDs"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_Recipient*.txt"
+table_name = "Recipient"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_RecipientAccount*.txt"
+table_name = "RecipientAccount"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserData*.txt"
+table_name = "UserData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_RecipientFI*.txt"
+table_name = "RecipientFI"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_RecurringTransactionDetails*.txt"
+table_name = "RecurringTransactionDetails"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAccountData*.txt"
+table_name = "UserAccountData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_Subsidiary*.txt"
+table_name = "Subsidiary"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_AuditLog*.txt"
+table_name = "AuditLog"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_TemplatePayments*.txt"
+table_name = "TemplatePayments"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_Templates*.txt"
+table_name = "Templates"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAccountNickname*.txt"
+table_name = "UserAccountNickname"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserAdmin*.txt"
+table_name = "UserAdmin"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserDataPII*.txt"
+table_name = "UserDataPII"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserEnabledAlerts*.txt"
+table_name = "UserEnabledAlerts"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserLevelGTEntitlements*.txt"
+table_name = "UserLevelGTEntitlements"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserLogon*.txt"
+table_name = "UserLogon"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserThemes*.txt"
+table_name = "UserThemes"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_EStatementData*.txt"
+table_name = "EStatementData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_AccountNotification*.txt"
+table_name = "AccountNotification"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_AuditScore*.txt"
+table_name = "AuditScore"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_AuthorizingGTDevice*.txt"
+table_name = "AuthorizingGTDevice"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_ClosedAccountData*.txt"
+table_name = "ClosedAccountData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerEnabledTreasuryFeatures*.txt"
+table_name = "CustomerEnabledTreasuryFeatures"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_GeneratedACHActivity*.txt"
+table_name = "GeneratedACHActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerLevelGTEntitlements*.txt"
+table_name = "CustomerLevelGTEntitlements"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerPIIData*.txt"
+table_name = "CustomerPIIData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_LogonActivity*.txt"
+table_name = "LogonActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_DirectConnectLogin*.txt"
+table_name = "DirectConnectLogin"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_LogonAuthenticationDetail*.txt"
+table_name = "LogonAuthenticationDetail"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UserEnrollment*.txt"
+table_name = "UserEnrollment"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMHostAccountDataElements*.txt"
+table_name = "PFMHostAccountDataElements"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_DomesticWireActivity*.txt"
+table_name = "DomesticWireActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_RemoteDepositActivity*.txt"
+table_name = "RemoteDepositActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_SnlDailyCdBalances*.txt"
+table_name = "SnlDailyCdBalances"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_SnlDepositDailyTransactions*.txt"
+table_name = "SnlDepositDailyTransactions"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_UnProcessedTransactions*.txt"
+table_name = "UnProcessedTransactions"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_SnlIcsDepositsDaily*.txt"
+table_name = "SnlIcsDepositsDaily"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMHostTransactionHistory*.txt"
+table_name = "PFMHostTransactionHistory"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_ThirdPartyData*.txt"
+table_name = "ThirdPartyData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_GoalsData*.txt"
+table_name = "GoalsData"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_PFMTransactionClassifications*.txt"
+table_name = "PFMTransactionClassifications"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_NotificationContactDetail*.txt"
+table_name = "NotificationContactDetail"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_GeneratedTransactionActivity*.txt"
+table_name = "GeneratedTransactionActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_logon123*.txt"
+table_name = "logon123"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*___userlevelgtenti*.txt"
+table_name = "__userlevelgtenti"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_DirectConnectTransactions*.txt"
+table_name = "DirectConnectTransactions"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_CustomerGTLimits*.txt"
+table_name = "CustomerGTLimits"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "*_InternationalWireActivity*.txt"
+table_name = "InternationalWireActivity"
+delimiter = "||"
+has_header = true
+filename_regex = { regex = '.*\.(\d{8})\..*\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+# -----------------------------------------------------------------------------
+#     Pipeline 2: TOM Data Ingestion
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "TOM_Pipeline"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = '\\sv-file.nbtc.local\Department\EnterpriseDataMgt\Data\TOM\UploadMePlease'
+errors_dir = '\\sv-file.nbtc.local\Department\EnterpriseDataMgt\Data\TOM\UploadMePlease\UploadErrors'
+# CORRECTED: Glob now handles 'Report', 'Report1', and 'Report 1' cases.
+glob_filter = "*_Report*_*.csv"
+
+[pipeline.destination]
+type = "Mssql"
+server = "sv-sbits-sql.nbtc.local"
+database = "TOM"
+# ACTION REQUIRED: Credentials must be supplied.
+login = "$DB_USER"
+password = "$DB_PASSWORD"
+default_has_header = true # ASSUMPTION: Assuming files have headers. Please verify.
+# A default table is good practice for files that don't match any mapping
+default_table = "DefaultTomUnmapped"
+
+
+# --- TOM Table Mappings ---
+# NOTE: Each file type is explicitly mapped to its destination table.
+# CORRECTED: Glob pattern now handles '..._Report_...', '..._Report1_...', and '..._Report 1_...'
+
+[[pipeline.destination.table_mappings]]
+glob = "SNL Collateral Daily_Report*_*.csv"
+table_name = "SnlCollateralDaily"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL Bonds Daily_Report*_*.csv"
+table_name = "SnlBondsDaily"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL GL Daily Transactions_Report*_*.csv"
+table_name = "SnlDailyGlTransactions"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL Loan Daily Balances_Report*_*.csv"
+table_name = "SnlDailyLoanBalances"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL CD Daily Transactions_Report*_*.csv"
+table_name = "SnlCdDailyTransactions"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL Loan Daily Transactions_Report*_*.csv"
+table_name = "SnlLoanDailyTransactions"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL Customer Daily File_Report*_*.csv"
+table_name = "SnlCustomerDailyFile"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+[[pipeline.destination.table_mappings]]
+glob = "SNL ICS Deposits Daily_Report*_*.csv"
+table_name = "SnlIcsDepositsDaily"
+delimiter = "|"
+has_header = true
+filename_regex = { regex = '.*_Report.*_(\d{8})_.*\\.(?:txt|csv)', columns = ["file_date"] }
+as_of_column = { name = "upload_date", format = "datetime" }
+# Note: The remaining names from your list appear to be the actual table names,
+# which are already used above as `table_name`. The mappings cover all the
+# human-readable report names provided. This should cover all expected files.
+
+# -----------------------------------------------------------------------------
+#     Pipeline 3: BIC SharePoint Upload
+# -----------------------------------------------------------------------------
+[[pipeline]]
+name = "BIC_SharePoint_Uploader"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = '\\sv-file.nbtc.local\Department\EnterpriseDataMgt\Data\Bic Output'
+errors_dir = '\\sv-file.nbtc.local\Department\EnterpriseDataMgt\Data\Bic Output\UploadErrors'
+glob_filter = "*.*" # ASSUMPTION: Uploading all files
+
+[pipeline.destination]
+type = "SharePoint"
+# ACTION REQUIRED: Modern authentication credentials must be generated and supplied.
+tenant_id = "$SHAREPOINT_TENANT_ID"
+client_id = "$SHAREPOINT_CLIENT_ID"
+client_secret = "$SHAREPOINT_CLIENT_SECRET"
+
+# ACTION REQUIRED: The Drive ID for the 'BIC Library' must be retrieved from SharePoint.
+drive_id = "$SHAREPOINT_DRIVE_ID"
+
+target_folder = "root:"

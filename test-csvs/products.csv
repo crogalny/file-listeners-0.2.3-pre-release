@@ -1,0 +1,4 @@
+ProductID,ProductName,Price,InternalNotes,SupplierID
+PROD-001,Widget A,25.00,"For internal use only",SUP-A
+PROD-002,Gadget B,75.50,"Check stock levels",SUP-B
+PROD-003,Thingamajig C,9.99,"",SUP-A

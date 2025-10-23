@@ -1,0 +1,5 @@
+EventType,Message
+LoginSuccess,User 'admin' logged in successfully
+DataProcessing,Processed 500 records from source
+Error,Failed to connect to external API
+LoginFailure,Failed login attempt for user 'guest'

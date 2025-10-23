@@ -1,0 +1,128 @@
+# config.toml
+
+[[pipeline]]
+name = "SharePoint Uploader"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+# This path should point to the folder where new files will be dropped.
+path = "//sv-file.nbtc.local/Department/EnterpriseDataMgt/Team/Clayton Schmidter/TestDirectory/BIC SHAREPOINT TEST"
+# Optional: only process files matching this pattern. e.g., "*.csv", "report_*.xlsx"
+glob_filter = "*.txt"
+# This path is where files will be moved if an error occurs during processing.
+errors_dir = "//sv-file.nbtc.local/Department/EnterpriseDataMgt/Team/Clayton Schmidter/TestDirectory/BIC SHAREPOINT TEST/upload_errors"
+
+[pipeline.destination]
+type = "SharePoint"
+tenant_id = "$SHAREPOINT_TENANT_ID"
+client_id = "$SHAREPOINT_CLIENT_ID"
+client_secret = "$SHAREPOINT_CLIENT_SECRET"
+# This ID points to the specific Document Library in SharePoint where files will be uploaded.
+drive_id = "$SHAREPOINT_DRIVE_ID"
+# Target folder within the Document Library. "root:" means the main folder.
+target_folder = "root:"
+
+[[pipeline.destination.metadata_rules]]
+contains = "snl"
+fields = { Category = "TOM", Frequency = "Daily", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "upload w838 numbers"
+fields = { Category = "Bank Data", Frequency = "Ad hoc", Classification = "Confidential" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg note type balances - daily"
+fields = { Category = "Loans", Frequency = "Daily", Classification = "Internal Use" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg - dashboard - new loan report weekly"
+fields = { Category = "Loans", Frequency = "Weekly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "mods for financial difficulty- weekly"
+fields = { Category = "Loans", Frequency = "Weekly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "top borrower - combo daily"
+fields = { Category = "Loans", Frequency = "Daily", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg bod"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg watchlist"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg dashboard - commercial new loan report"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "npls"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "acct w cost center"
+fields = { Category = "Board Reporting", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "state locations"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "dunkin data"
+fields = { Category = "Dunkin", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg covid-19"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "ann mortgage"
+fields = { Category = "Deposits", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "annual renewal rpt"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "as loan extract"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "as tbr data combo - acct num operational"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "bank statistics"
+fields = { Category = "Bank Data", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "borrowers experiencing financial difficulty"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "cd retention"
+fields = { Category = "Deposits", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "comm port"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "fdic audit"
+fields = { Category = "Audit", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "potential delinquencies"
+fields = { Category = "Loans", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "customer codes for householding"
+fields = { Category = "Coding", Frequency = "Monthly", Classification = "Restricted" }
+
+[[pipeline.destination.metadata_rules]]
+contains = "rg tb data all cust n doc id"
+fields = { Category = "Customers", Frequency = "Monthly", Classification = "Restricted" }

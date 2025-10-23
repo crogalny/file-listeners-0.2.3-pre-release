@@ -1,0 +1,95 @@
+# =============================================================================
+#     Example Configuration with Multiple MSSQL Table Mappings
+# =============================================================================
+
+[[pipeline]]
+name = "Multi_Mapping_MSSQL_Pipeline"
+enabled = true
+
+[pipeline.source]
+type = "FileSystem"
+path = "C:/data/source/mssql"
+errors_dir = "C:/data/errors/mssql"
+glob_filter = "*.{csv,psv,dat}"
+
+[pipeline.destination]
+type = "Mssql"
+
+# --- Connection and Default Settings ---
+server = "$DB_SERVER"
+database = "StagingDB"
+login = "sa"
+password = "$DB_PASSWORD"
+default_table = "DefaultLandingTable"
+default_delimiter = ","
+default_has_header = true
+
+# =============================================================================
+#     TABLE MAPPING EXAMPLES
+# =============================================================================
+
+# --- Mapping 1: Basic CSV to Table ---
+# Simplest case: routes standard CSV files to a specific table.
+# Example Filename: `customers_20250715.csv`
+[[pipeline.destination.table_mappings]]
+glob = "customers_*.csv"
+table_name = "dbo.Customers"
+has_header = true
+delimiter = ","
+
+
+# --- Mapping 2: PSV with Filename Data Extraction ---
+# Processes pipe-separated files and extracts a region code and date from the filename.
+# Example Filename: `orders_US-WEST_2025-07-15.psv`
+[[pipeline.destination.table_mappings]]
+glob = "orders_*.psv"
+table_name = "dbo.Orders"
+delimiter = "|"
+
+[pipeline.destination.table_mappings.filename_regex]
+# Captures 'US-WEST' into `region_code` and '2025-07-15' into `order_date`.
+regex = "orders_([A-Z\\-]+)_(\\d{4}-\\d{2}-\\d{2}).psv"
+columns = ["region_code", "order_date"]
+
+
+# --- Mapping 3: Adding a Default `as_of` Timestamp ---
+# Adds the current datetime to a column named `as_of` upon ingestion.
+# This uses the default name ("as_of") and format ("datetime").
+# Example Filename: `inventory_snapshot_MAIN.csv`
+[[pipeline.destination.table_mappings]]
+glob = "inventory_snapshot_*.csv"
+table_name = "dbo.InventorySnapshots"
+
+# The empty block triggers default behavior for the as_of_column.
+[pipeline.destination.table_mappings.as_of_column]
+
+
+# --- Mapping 4: Adding a Custom-Named Date-Only Timestamp ---
+# Adds the current date (without time) to a column named `ingestion_date`.
+# Example Filename: `returns_online_2025_w28.csv`
+[[pipeline.destination.table_mappings]]
+glob = "returns_*.csv"
+table_name = "dbo.Returns"
+
+[pipeline.destination.table_mappings.as_of_column]
+name = "ingestion_date" # Custom column name
+format = "date"          # Just the date, not datetime
+
+
+# --- Mapping 5: The "Kitchen Sink" - All Features Combined ---
+# A complex case using a custom delimiter, filename extraction, AND a timestamp.
+# Example Filename: `payments_PROMO-X7_SITE-44.dat`
+[[pipeline.destination.table_mappings]]
+glob = "payments_*.dat"
+table_name = "dbo.Payments"
+delimiter = "~~" # A multi-character delimiter
+
+[pipeline.destination.table_mappings.filename_regex]
+# Captures 'PROMO-X7' into `promo_code` and '44' into `site_id`.
+regex = "payments_([A-Z0-9\\-]+)_SITE-(\\d+).dat"
+columns = ["promo_code", "site_id"]
+
+[pipeline.destination.table_mappings.as_of_column]
+# Adds a full timestamp to the default 'as_of' column.
+name = "as_of"
+format = "datetime"
